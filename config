@@ -1,0 +1,12 @@
+config = load_prompt_config("ai_prompt_config.json")
+
+for section in config["sections"]:
+    inputs = collect_inputs(section["input_keys"])
+    messages = build_messages(
+        system=config["global_system_prompt"],
+        user_prompt=section["prompt"],
+        inputs=inputs
+    )
+    output = call_llm(messages)
+    validate_output(output, section["output_constraints"])
+    store_structured_output(section["id"], output)
